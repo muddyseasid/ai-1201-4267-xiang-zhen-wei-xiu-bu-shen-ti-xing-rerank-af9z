@@ -1,0 +1,19 @@
+{
+  "query": "暴雨 公屋 屋面补申",
+  "at": 20000,
+  "actor": "operator",
+  "scope": "desk",
+  "limit": 5,
+  "facts": {
+    "repair_scope": [
+      "roof",
+      "public",
+      "storm"
+    ],
+    "budget_class": "maintenance",
+    "filing_at": 20005,
+    "minimum_pledge": 8.0,
+    "minimum_pool": 6.0,
+    "available_reviews": 3.0
+  }
+}

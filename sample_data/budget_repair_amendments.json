@@ -1,0 +1,481 @@
+{
+  "seed": {
+    "command": "load-baseline",
+    "expected": 0,
+    "reason": "导入当前在用台账",
+    "operations": {
+      "budget_terms": [
+        {
+          "ref": "desk-phrase",
+          "form": "暴雨",
+          "expansions": [
+            "屋面维修"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        },
+        {
+          "ref": "regional-phrase",
+          "form": "公屋",
+          "expansions": [
+            "public-works"
+          ],
+          "scope": "global",
+          "starts": 19720
+        }
+      ],
+      "amendment_inbox": [
+        {
+          "ref": "replacement-a",
+          "label": "石湾公屋屋面漏点补申",
+          "group": "north",
+          "field": "屋面维修 资金补申。暴雨 公屋 屋面补申。",
+          "keywords": [
+            "屋面维修",
+            "资金补申",
+            "public-works"
+          ],
+          "location_code": "focus-a",
+          "starts": 19700,
+          "ends": 20240,
+          "quality": 0.86,
+          "programs": [
+            "maintenance"
+          ],
+          "filing_from": 19986,
+          "filing_by": 20054,
+          "case_slug": "file-0",
+          "topics": [
+            "roof",
+            "public"
+          ],
+          "pledge_total": 8.0,
+          "queue_age": 10.0,
+          "community_population": 16.0,
+          "pool_headroom": 6.0,
+          "subsidy_match": 28.0,
+          "private_funding": 12.0,
+          "annual_reserve": 8.0,
+          "remaining_days": 7.0,
+          "required_reviews": 3.0,
+          "filing_age": 9.0,
+          "owner_latency": 4.0,
+          "neighbor_score": 65.0,
+          "repair_card_length": 14.0,
+          "repeat_reports": 3.0,
+          "hazard_grade": 4.0,
+          "branch_spread": 2.0,
+          "hotspot_count": 2.0,
+          "reminder_load": 3.0,
+          "district_bound": 48.0
+        },
+        {
+          "ref": "replacement-b",
+          "label": "清河风后排险检修",
+          "group": "south",
+          "field": "资金补申 public-works。工作登记更新后生效。",
+          "keywords": [
+            "屋面维修",
+            "资金补申"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.76,
+          "programs": [
+            "maintenance"
+          ],
+          "filing_from": 20003,
+          "filing_by": 20094,
+          "case_slug": "file-1",
+          "topics": [
+            "public",
+            "storm"
+          ],
+          "pledge_total": 9.5,
+          "queue_age": 7.0,
+          "community_population": 13.25,
+          "pool_headroom": 7.25,
+          "subsidy_match": 31.75,
+          "private_funding": 9.5,
+          "annual_reserve": 9.25,
+          "remaining_days": 8.0,
+          "required_reviews": 2.0,
+          "filing_age": 7.0,
+          "owner_latency": 3.0,
+          "neighbor_score": 70.5,
+          "repair_card_length": 11.0,
+          "repeat_reports": 2.0,
+          "hazard_grade": 5.0,
+          "branch_spread": 3.0,
+          "hotspot_count": 2.0,
+          "reminder_load": 2.0,
+          "district_bound": 42.25
+        },
+        {
+          "ref": "replacement-c",
+          "label": "石湾同屋面维修追加",
+          "group": "north",
+          "field": "屋面维修 资金补申。暴雨 公屋 屋面补申。",
+          "keywords": [
+            "屋面维修",
+            "资金补申"
+          ],
+          "location_code": "focus-a",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.59,
+          "programs": [
+            "maintenance"
+          ],
+          "filing_from": 19980,
+          "filing_by": 20023,
+          "case_slug": "file-2",
+          "topics": [
+            "roof",
+            "public"
+          ],
+          "pledge_total": 6.5,
+          "queue_age": 13.0,
+          "community_population": 18.75,
+          "pool_headroom": 4.75,
+          "subsidy_match": 24.25,
+          "private_funding": 14.5,
+          "annual_reserve": 6.75,
+          "remaining_days": 6.0,
+          "required_reviews": 4.0,
+          "filing_age": 11.0,
+          "owner_latency": 5.0,
+          "neighbor_score": 59.5,
+          "repair_card_length": 17.0,
+          "repeat_reports": 4.0,
+          "hazard_grade": 3.0,
+          "branch_spread": 1.0,
+          "hotspot_count": 2.0,
+          "reminder_load": 4.0,
+          "district_bound": 53.75
+        },
+        {
+          "ref": "replacement-d",
+          "label": "后续批次未开事项",
+          "group": "south",
+          "field": "资金补申 public-works。工作登记更新后生效。",
+          "keywords": [
+            "屋面维修",
+            "资金补申"
+          ],
+          "location_code": "focus-a",
+          "starts": 20080,
+          "ends": null,
+          "quality": 0.82,
+          "programs": [
+            "maintenance"
+          ],
+          "filing_from": 20090,
+          "filing_by": 20120,
+          "case_slug": "file-3",
+          "topics": [
+            "unrelated"
+          ],
+          "pledge_total": 12.5,
+          "queue_age": 19.0,
+          "community_population": 38.0,
+          "pool_headroom": 9.75,
+          "subsidy_match": 39.25,
+          "private_funding": 19.5,
+          "annual_reserve": 11.75,
+          "remaining_days": 11.0,
+          "required_reviews": 5.0,
+          "filing_age": 15.0,
+          "owner_latency": 7.0,
+          "neighbor_score": 81.5,
+          "repair_card_length": 36.0,
+          "repeat_reports": 5.0,
+          "hazard_grade": 6.0,
+          "branch_spread": 4.0,
+          "hotspot_count": 4.0,
+          "reminder_load": 6.0,
+          "district_bound": 94.0
+        }
+      ],
+      "eligibility_signals": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "offers": [
+            "rural",
+            "maintenance"
+          ],
+          "requires": [
+            "maintenance"
+          ],
+          "unknown": false
+        }
+      ],
+      "filing_calendar": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "start_field": "filing_from",
+          "end_field": "filing_by",
+          "span": 8,
+          "cutoff": 10
+        }
+      ],
+      "case_similarity": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "tags": [
+            "roof",
+            "public",
+            "storm"
+          ],
+          "minimum": 0.12,
+          "boost": 0.75
+        }
+      ],
+      "township_balance": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "cap": 1,
+          "strength": 0.75,
+          "near": 0.65
+        }
+      ],
+      "reminder_digest": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 2,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ]
+    }
+  },
+  "demand": {
+    "query": "暴雨 公屋 屋面补申",
+    "at": 20000,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "repair_scope": [
+        "roof",
+        "public",
+        "storm"
+      ],
+      "budget_class": "maintenance",
+      "filing_at": 20005,
+      "minimum_pledge": 8.0,
+      "minimum_pool": 6.0,
+      "available_reviews": 3.0
+    }
+  },
+  "change": {
+    "command": "revise-operation",
+    "expected": 1,
+    "reason": "更正补申批次和资格规则后重新安排待办",
+    "operations": {
+      "budget_terms": [
+        {
+          "ref": "desk-phrase",
+          "form": "暴雨",
+          "expansions": [
+            "资金补申",
+            "public-works"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        }
+      ],
+      "amendment_inbox": [
+        {
+          "ref": "replacement-b",
+          "label": "清河风后排险检修",
+          "group": "south",
+          "field": "资金补申 public-works。工作登记更新后生效。",
+          "keywords": [
+            "屋面维修",
+            "资金补申"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "programs": [
+            "maintenance"
+          ],
+          "filing_from": 20003,
+          "filing_by": 20094,
+          "case_slug": "file-1",
+          "topics": [
+            "public",
+            "storm"
+          ],
+          "queue_age": 7.0,
+          "community_population": 13.25,
+          "subsidy_match": 31.75,
+          "private_funding": 9.5,
+          "annual_reserve": 9.25,
+          "required_reviews": 2.0,
+          "filing_age": 7.0,
+          "owner_latency": 3.0,
+          "neighbor_score": 70.5,
+          "repair_card_length": 11.0,
+          "repeat_reports": 2.0,
+          "hazard_grade": 5.0,
+          "branch_spread": 3.0,
+          "hotspot_count": 2.0,
+          "reminder_load": 2.0,
+          "district_bound": 42.25,
+          "filing_matrix": {
+            "filing_cycle": "BDG-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "BDG:pledge-total": {
+                "unit": "元",
+                "quantity": 9500.0
+              },
+              "BDG:pool-headroom": {
+                "unit": "元",
+                "quantity": 7250.0
+              },
+              "BDG:remaining-days": {
+                "unit": "weeks",
+                "quantity": 1.142857
+              }
+            }
+          }
+        },
+        {
+          "ref": "broken-inbound",
+          "label": "验收夹页",
+          "group": "north",
+          "starts": 20005,
+          "ends": 19995
+        },
+        {
+          "ref": "foreign-measurement",
+          "label": "清河风后排险检修",
+          "group": "south",
+          "field": "资金补申 public-works。工作登记更新后生效。",
+          "keywords": [
+            "屋面维修",
+            "资金补申"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "programs": [
+            "maintenance"
+          ],
+          "filing_from": 20003,
+          "filing_by": 20094,
+          "case_slug": "file-1",
+          "topics": [
+            "public",
+            "storm"
+          ],
+          "queue_age": 7.0,
+          "community_population": 13.25,
+          "subsidy_match": 31.75,
+          "private_funding": 9.5,
+          "annual_reserve": 9.25,
+          "required_reviews": 2.0,
+          "filing_age": 7.0,
+          "owner_latency": 3.0,
+          "neighbor_score": 70.5,
+          "repair_card_length": 11.0,
+          "repeat_reports": 2.0,
+          "hazard_grade": 5.0,
+          "branch_spread": 3.0,
+          "hotspot_count": 2.0,
+          "reminder_load": 2.0,
+          "district_bound": 42.25,
+          "filing_matrix": {
+            "filing_cycle": "BDG-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "BDG:pledge-total": {
+                "unit": "unknown-scale-BDG",
+                "quantity": 1
+              },
+              "BDG:pool-headroom": {
+                "unit": "元",
+                "quantity": 7250.0
+              },
+              "BDG:remaining-days": {
+                "unit": "weeks",
+                "quantity": 1.142857
+              }
+            }
+          }
+        }
+      ],
+      "reminder_digest": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 1,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ]
+    },
+    "withdrawals": {
+      "replacement-a": true
+    }
+  },
+  "degraded": {
+    "query": "暴雨 公屋 屋面补申",
+    "at": 20001,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "repair_scope": [
+        "roof",
+        "public",
+        "storm"
+      ],
+      "budget_class": "maintenance",
+      "filing_at": 20005,
+      "minimum_pledge": 8.0,
+      "minimum_pool": 6.0,
+      "available_reviews": 3.0
+    }
+  },
+  "restore": {
+    "command": "restore-prior",
+    "expected": 2,
+    "reason": "恢复上次经核验的发布",
+    "restore": 1
+  },
+  "recheck": {
+    "query": "暴雨 公屋 屋面补申",
+    "at": 20005,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "repair_scope": [
+        "roof",
+        "public",
+        "storm"
+      ],
+      "budget_class": "maintenance",
+      "filing_at": 20005,
+      "minimum_pledge": 8.0,
+      "minimum_pool": 6.0,
+      "available_reviews": 3.0
+    }
+  }
+}
