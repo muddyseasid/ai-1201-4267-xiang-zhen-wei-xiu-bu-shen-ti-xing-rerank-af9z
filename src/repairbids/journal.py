@@ -31,6 +31,11 @@ CREATE TABLE IF NOT EXISTS lookups (
     clue TEXT, scope TEXT NOT NULL, search_at INTEGER NOT NULL, count INTEGER NOT NULL,
     experiment TEXT, arm TEXT, outcome_epoch TEXT);
 CREATE INDEX IF NOT EXISTS conversation_latest ON lookups(actor, thread, id DESC);
+CREATE TABLE IF NOT EXISTS review_backfills (
+    command_id TEXT NOT NULL, digest TEXT NOT NULL, ref TEXT NOT NULL, card_digest TEXT NOT NULL,
+    revision INTEGER NOT NULL, reviewed_at INTEGER NOT NULL, expires_at INTEGER,
+    PRIMARY KEY (command_id, ref));
+CREATE INDEX IF NOT EXISTS review_backfill_card ON review_backfills(ref, reviewed_at);
 
 
 
@@ -152,3 +157,67 @@ class AmendmentRegister:
                             (demand.actor, revision, demand.thread, clue if demand.thread else None, demand.scope,
                              demand.at, results, experiment, arm, epoch))
         return cursor.lastrowid
+
+    @staticmethod
+    def backfilled_refs(db, cards, at):
+        """Return live cards whose backfill still applies at the given time.
+
+        A backfill stops applying once the card record it was filled against has been
+        replaced (a different content digest), once its own validity window elapsed,
+        or before it was actually recorded. The latest reviewed_at among matching
+        rows wins.
+        """
+        from .review_backfill import card_digest
+        live = {row['ref']: card_digest(row) for row in cards}
+        effective = {}
+        for ref, card_stamp, reviewed_at, expires_at in db.execute(
+                '''SELECT ref, card_digest, reviewed_at, expires_at FROM review_backfills
+                   ORDER BY reviewed_at, rowid'''):
+            if live.get(ref) != card_stamp:
+                continue
+            if reviewed_at > at:
+                continue
+            if expires_at is not None and at >= expires_at:
+                continue
+            effective[ref] = reviewed_at
+        return effective
+
+    @staticmethod
+    def recorded_backfills(db, cards):
+        """Backfills still tied to the live card version, regardless of clock."""
+        from .review_backfill import card_digest
+        live = {row['ref']: card_digest(row) for row in cards}
+        return sorted(ref for ref, stamp in db.execute('SELECT ref, card_digest FROM review_backfills')
+                      if live.get(ref) == stamp)
+
+    @staticmethod
+    def prune_backfills(db, rows):
+        """Permanently retire backfills whose card was amended or removed.
+
+        A card that is later restored to its old content does not revive the
+        backfill: the amendment already invalidated it.
+        """
+        from .review_backfill import card_digest
+        live = {row['ref']: card_digest(row) for row in rows}
+        for ref, card_stamp in db.execute('SELECT ref, card_digest FROM review_backfills').fetchall():
+            if live.get(ref) != card_stamp:
+                db.execute('DELETE FROM review_backfills WHERE ref=? AND card_digest=?', (ref, card_stamp))
+
+    @staticmethod
+    def commit_backfill(db, command_id, digest, revision, reason, reviewed):
+        """Record reviewed cards for a single command and return its receipt.
+
+        Retrying the same command is answered from the stored command receipt and
+        writes nothing new, so a repeated backfill only ever takes effect once.
+        """
+        db.executemany('''INSERT INTO review_backfills
+                          (command_id, digest, ref, card_digest, revision, reviewed_at, expires_at)
+                          VALUES (?,?,?,?,?,?,?)''',
+                       ((command_id, digest, ref, stamp, revision, reviewed_at, expires_at)
+                        for ref, reviewed_at, expires_at, stamp in reviewed))
+        return {'command': command_id, 'reason': reason, 'reviewed': [
+            {'ref': ref, 'reviewed_at': reviewed_at, 'expires_at': expires_at}
+            for ref, reviewed_at, expires_at, _ in reviewed]}
+
+
+

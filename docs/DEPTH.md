@@ -24,3 +24,8 @@
 | TRAP-26 | 两个调用方不能用同一旧版本各自推进发布。 | `src/repairbids/desk.py` | `tests/test_release_lifecycle.py::TestReleaseLifecycle::test_stale_revision_does_not_publish` |
 | TRAP-14 | 同一批内重复业务键被一并隔离。 | `src/repairbids/budget_terms/service.py` | `tests/test_budget_terms.py::TestBusinessRules::test_reject_duplicate_references` |
 | TRAP-23 | 档期结束端点不能排入新任务。 | `src/repairbids/filing_calendar/decisions.py` | `tests/test_filing_calendar.py::TestBusinessRules::test_exclusive_end` |
+| TRAP-60 | 回填后的下一次查询仍把已核对卡计入排序。 | `src/repairbids/journal.py` | `tests/test_review_backfill.py::TestBackfillLifecycle::test_next_lookup_counts_backfill` |
+| TRAP-61 | 首屏最后一个名额：相关性和剩余申报时间都相近时未核对卡优先。 | `src/repairbids/review_backfill.py` | `tests/test_review_backfill.py::TestBusinessRules::test_last_slot_goes_to_unreviewed_near_tie` |
+| TRAP-62 | 已核对卡明显更临期时不因回填降级，避免误期。 | `src/repairbids/review_backfill.py` | `tests/test_review_backfill.py::TestBusinessRules::test_urgent_reviewed_card_keeps_the_slot` |
+| TRAP-63 | 同一次回填重试只生效一次，不新增发布号。 | `src/repairbids/journal.py` | `tests/test_review_backfill.py::TestBackfillLifecycle::test_retry_only_takes_effect_once` |
+| TRAP-64 | 原卡改版后旧回填失效，且回放到旧内容也不复活。 | `src/repairbids/journal.py` | `tests/test_review_backfill.py::TestBackfillLifecycle::test_amended_card_invalidates_old_backfill` |

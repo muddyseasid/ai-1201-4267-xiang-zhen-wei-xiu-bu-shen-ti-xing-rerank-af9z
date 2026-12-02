@@ -1,6 +1,7 @@
 from collections import Counter
 from dataclasses import replace
 
+from ..review_backfill import prefer_unreviewed
 from ..schema import number
 from .contracts import applicable
 
@@ -32,7 +33,10 @@ def evaluate_spread(frame, policies):
         remain = [item for item in available if counts[item.group] < settings['cap']]
         if not remain:
             break
-        picked = min(remain, key=lambda item: (-contribution(item)[0], item.ref))
+        ranked = sorted(remain, key=lambda item: (-contribution(item)[0], item.ref))
+        slots = frame.demand.limit - len(ordered)
+        picked = prefer_unreviewed(ranked, lambda item: contribution(item)[0], frame.reviewed,
+                                   frame.demand.at, slots)
         available.remove(picked)
         _, penalty = contribution(picked)
         ordered.append(picked.vote('township_mix', -quota.weight * penalty, rank_hint=len(ordered)))

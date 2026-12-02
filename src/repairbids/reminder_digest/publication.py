@@ -1,6 +1,12 @@
 from collections import Counter, defaultdict
 from heapq import heappop, heappush
 from .contracts import outlet
+from ..review_backfill import prefer_unreviewed
+
+
+def relevance(option):
+    return option.score
+
 
 def select_representatives(frame, versions):
     control = outlet(frame,versions)
@@ -15,21 +21,32 @@ def select_representatives(frame, versions):
     picked = []
     counts = defaultdict(int)
     while priority and len(picked) < frame.demand.limit:
-        _, _, ref = heappop(priority)
-        row = frame.reminder_cards[ref]
+        queue = sorted(priority)
+        cards = [frame.reminder_cards[ref] for _, _, ref in queue]
+        slots_left = frame.demand.limit - len(picked)
+        chosen = prefer_unreviewed(cards, relevance, frame.reviewed, frame.demand.at, slots_left)
+        _remove(priority, chosen.ref)
+        row = frame.reminder_cards[chosen.ref]
         if counts[row.group] == control.group_cap:
-            frame.reject(ref,'publication_group_limit')
+            frame.reject(chosen.ref,'publication_group_limit')
             continue
         result = result_record(row,frame)
         if validate_proof(result,frame):
             picked.append(result)
             counts[row.group] += 1
         else:
-            frame.reject(ref,'publication_evidence_missing')
+            frame.reject(chosen.ref,'publication_evidence_missing')
     required = control.fields.get('minimum_choices') or 0
     if len(picked) < required or (is_mandatory and counts[is_mandatory]==0):
         frame.filing_exceptions['coverage_below_publication_minimum'] += 1
     return finalize(frame,control,picked)
+
+
+def _remove(priority, ref):
+    for index, entry in enumerate(priority):
+        if entry[2] == ref:
+            del priority[index]
+            return
 
 
 def operational_priority(option, frame):

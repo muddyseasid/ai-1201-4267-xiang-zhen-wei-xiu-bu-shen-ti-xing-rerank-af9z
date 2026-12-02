@@ -156,6 +156,7 @@ class BudgetReview:
     internal: dict = field(default_factory=dict)
     indexed: set[str] | None = None
     withdrawn: set[str] = field(default_factory=set)
+    reviewed: dict[str, int] = field(default_factory=dict)
     filing_trace: dict = field(default_factory=dict)
     reminders: list[dict] = field(default_factory=list)
 
